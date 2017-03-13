@@ -1,0 +1,34 @@
+Welcome to the autocompvar-project wiki!
+
+例如，在一个游戏程序中，我们需要用不同的整数来代表每一种物品类型。比如 ``武器=1``，``防具=2``。而每一种类型可能又有多个子类型，例如, 武器的子类有 ``剑=1``，``斧=2``。那么在开发过程中，记住这么多常数是不现实的。而每次一一的去查表，也非常不方便。``autocompvar`` 就能解决这一问题。
+
+还用上面的游戏程序的例子为例，我们期待拥有这样的API，可以让我们轻松访问这些常数。
+
+1. 已知我们想要的东西的名字，找到物品的代码。
+
+.. code-block:: python
+
+    >>> from item_type import item_type_collection
+    >>> item_type_collection.name____weapon.code
+    1
+    >>> item_type_collection.name____weapon.name____axe.code
+    2
+
+2. 已知物品的代码，反查物品的名字，使用函数风格的API。
+
+.. code-block:: python
+
+    >>> item_type_collection.getattr_by_id(1).name
+    weapon
+    >>> item_type_collection.getattr_by_name("weapon").code
+    1
+
+    >>> item_type_collection.name_weapon.getattr_by_id(1).name
+    axe
+
+虽然代码量增加了，但是可以避免许多bug。并且代码是非常容易维护的。
+
+autocompvar能在你按照一定规则定义了数据结构的情况下，自动为您生成上例中 ``item_type.py`` 中的代码。数据结构可以参考下面的例子：
+
+- https://github.com/MacHu-GWU/autocompvar-project/blob/master/tests/food_data.py
+- https://github.com/MacHu-GWU/autocompvar-project/blob/master/tests/item_class_data.py
